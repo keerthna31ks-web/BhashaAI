@@ -1,4 +1,5 @@
 import logging
+import os
 from uuid import UUID
 
 from fastapi import FastAPI, HTTPException
@@ -22,7 +23,7 @@ app = FastAPI(title="BhashaAI API")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=["http://localhost:5173", os.getenv("FRONTEND_URL", "")],
     allow_credentials=True,
     allow_methods=["GET", "POST", "PATCH", "DELETE"],
     allow_headers=["Content-Type"],
