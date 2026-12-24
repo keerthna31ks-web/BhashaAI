@@ -457,7 +457,7 @@ function App() {
             </h1>
 
             <p className="mt-1 text-xs text-slate-400">
-              Multilingual AI Assistant
+              Bilingual AI Assistant
             </p>
           </div>
 
