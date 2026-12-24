@@ -1,18 +1,24 @@
 import logging
+import os
 import time
 
 import httpx
 import ollama
 
+from backend.gemini_client import GeminiClient
+
 # Configuration
-MODEL_NAME = "gemma4:e2b"
+MODEL_NAME = os.getenv("MODEL_NAME", "gemma4:e2b")
 MAX_HISTORY_MESSAGES = 12
 MAX_RESPONSE_TOKENS = 1000
 
 logger = logging.getLogger(__name__)
 
 # Ollama client with request timeout
-client = ollama.Client(timeout=120.0)
+if os.getenv("LLM_PROVIDER", "ollama") == "gemini":
+    client = GeminiClient()
+else:
+    client = ollama.Client(timeout=120.0)
 
 
 SYSTEM_PROMPT = """
