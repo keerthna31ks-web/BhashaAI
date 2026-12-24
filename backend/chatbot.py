@@ -6,6 +6,7 @@ import httpx
 import ollama
 
 from backend.gemini_client import GeminiClient
+from datetime import datetime, timedelta, timezone
 
 # Configuration
 MODEL_NAME = os.getenv("MODEL_NAME", "gemma4:e2b")
@@ -84,12 +85,14 @@ def get_response(messages):
             + language_instruction
         )
     }
+    ist = timezone(timedelta(hours=5, minutes=30))
+    today = datetime.now(ist).strftime("%A, %d %B %Y")
 
     try:
         response = client.chat(
             model=MODEL_NAME,
             messages=[
-                {"role": "system", "content": SYSTEM_PROMPT},
+                    {"role": "system", "content": SYSTEM_PROMPT + f"\nToday's date in India is {today}."},
                 *model_messages
             ],
             think=False,
